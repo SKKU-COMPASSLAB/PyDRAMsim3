@@ -25,8 +25,11 @@ def build_dramsim3():
 class BuildDRAMSim3Extension(build_ext):
     def run(self):
         build_dramsim3()
-        
-        return super().run()
+        super().run()
+
+        # Package the native library even when build_py ran before it existed.
+        target_lib_dir = os.path.join(self.build_lib, "pydramsim3", "lib")
+        self.copy_tree(PYDRAMSIM_LIB_DIR, target_lib_dir)
 
 ext = Extension(
     "pydramsim3.pydramsim3",
